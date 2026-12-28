@@ -70,7 +70,7 @@ details{background:var(--paper);border-radius:12px;padding:10px 14px;margin-top:
 .tb{display:inline-flex;align-items:center;gap:8px;background:#1d2350;color:#fff;font-weight:700;margin:12px 0 4px}.tb path:first-child{stroke:#fff}.tb path+path{stroke:#fff}
 .hint{padding:4px 0;margin-top:8px;background:none}.hint summary{color:light-dark(#1d5fbf,#8fc0ff);min-height:44px;padding-top:8px}.hint p{background:var(--soft);border-radius:12px;padding:12px}
 .lk{margin-top:16px}.lk ol{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}.lk li{background:var(--soft);border-radius:14px;padding:12px;margin:0}.lk li b{display:block;font:800 32px/1.1 "Baloo 2",sans-serif}
-.pv .hd1{text-decoration:none;font-weight:700}.lk .id{color:light-dark(#a31b30,#ff9dab);font-weight:700}.lk .al{color:var(--ok);font-weight:700}
+.pv .hd1{text-decoration:none;font-weight:700}.lk .id,.kunci .id{color:light-dark(#1553b0,#8fc0ff);font-weight:700}.lk .al,.kunci .al{color:light-dark(#7a2d9c,#dba6f5);font-weight:700}
 .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;margin:8px 0}.bar i{background:var(--red);color:#fff;font-style:normal;font-weight:700;border-radius:8px;padding:4px 12px}
 .tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:12px}.tr section{background:var(--paper);border-radius:18px;padding:18px}.eg{margin:.3em 0}.pn .tabs button{background:#1d2350;color:#fff}
 .fb{border-radius:12px;padding:12px 14px;max-width:none}.fb.ok{background:#0b6b52;color:#fff}.fb.ko{background:light-dark(#fde3e6,#43202a)}
@@ -102,8 +102,8 @@ ol,ul{padding-left:1.3em}.saved ul{padding:0}li{margin:6px 0}
 .wd{display:flex;flex-wrap:wrap;gap:6px}.wd button{padding:6px 10px}
 .sheet button:not(.go){background:var(--soft)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:12px}fieldset{border:0;border-radius:14px;padding:14px;margin:0;display:grid;gap:8px}legend{float:left;font-weight:700}legend+*{clear:both}
-.bx1{background:light-dark(#fde3e6,#43202a)}.bx2{background:light-dark(#dcf2ea,#17382f)}
-.pv{background:var(--soft);border-radius:12px;padding:14px;font-size:18px}.pv .id{color:light-dark(#a31b30,#ff9dab);font-weight:700}.pv .al{color:var(--ok);font-weight:700}.pv i{color:var(--mute);border-bottom:2px dashed}
+.bx1,.bx2{background:var(--soft)}
+.pv{background:var(--soft);border-radius:12px;padding:14px;font-size:18px}.pv .id{color:light-dark(#1553b0,#8fc0ff);font-weight:700}.pv .al{color:light-dark(#7a2d9c,#dba6f5);font-weight:700}.pv i{color:var(--mute);border-bottom:2px dashed}
 button:disabled{opacity:.6;cursor:not-allowed}.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pics svg{width:100%;display:block}
 .q small{white-space:nowrap}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border:2px solid var(--line);vertical-align:top}
@@ -240,7 +240,7 @@ c:['Selain buku tahan lama, apakah kebaikan menjaga perpustakaan?',/selesa|mudah
 d:['Hana dan Kumar pula menyapu lantai yang kotor.','kotor'],
 e:['“Kita susun buku-buku ini dahulu,” cadang Hana.',['Kumar mencadangkan supaya Hana menyusun buku dahulu.','Hana mencadangkan supaya mereka menyusun buku dahulu.'],1],
 q:['Guru perpustakaan berkata, “Setiap murid perlu menjaga perpustakaan.”','Berdasarkan petikan, apakah tindakan yang boleh kamu contohi untuk menjaga perpustakaan? Nyatakan sebabnya.'],
-m:'Tindakan yang boleh saya contohi ialah saya menyusun buku supaya buku mudah dicari. Selain itu, saya menyapu lantai agar perpustakaan sentiasa bersih.'
+m:'Tindakan yang boleh saya contohi ialah saya menyusun buku supaya perpustakaan kemas dan semua orang mudah mencari buku. Selain itu, saya menyapu lantai agar perpustakaan menjadi bersih.'
 },{
 pt:['Pada pagi Sabtu, Adli, Puteri dan Jason pergi ke pantai bersama-sama Cikgu Farid. Air laut di pantai itu sangat jernih. Namun, banyak plastik terdampar di tepi pantai.','“Marilah kita bersihkan pantai ini,” ajak Puteri.','Adli dan Jason mengutip plastik. Puteri pula mengasingkan tin untuk dikitar semula. Mereka berasa puas hati melihat pantai yang cantik.','Cikgu Farid berkata, “Semua orang mesti menjaga pantai. Pantai yang bersih menjadikan hidupan laut selamat dan pelancong gemar berkunjung.”'],
 a:['Adli, Puteri dan Jason pergi ke ____.',/pantai/i,'pantai'],
@@ -357,7 +357,7 @@ const inp=(id,l,v,ph)=>`<label>${l}<input id="${id}" data-f="${id.slice(1)}" val
 const LIM=()=>mode==='B'?30:50;
 function bina(a,model,help){const f=a.f,C=mode==='C',n=C?1:0,box=i=>`<fieldset class="bx${i}"><legend>Idea ${i}</legend>${sel('fs'+i,'Siapa?',SUB,f['s'+i]||'saya')}${inp('fi'+i,'Buat apa?',f['i'+i],'Contoh: '+(C?Cc[set.C].i[i-1]:[['menyusun buku','menyapu lantai'],['mengutip plastik','mengasingkan tin']][set.B][i-1]))}${sel('fk'+i,'Kata hubung',CONJ,f['k'+i]||'supaya')}${inp('fr'+i,'Mengapa?',f['r'+i],'Tulis alasan')}</fieldset>`;
 return`<h3>Langkah ${1+n}: Isi idea dan alasan</h3><div class="two">${box(1)}${box(2)}</div>${help}${C?`<details><summary>Guna tajuk lain</summary><label>Tajuk<input id="ftj" data-f="tj" value="${esc(f.tj??Cc[set.C].t)}" maxlength="120" autocomplete="off"></label></details>`:''}
-<h3>Langkah ${2+n}: Lihat ayat kamu</h3><p class="pv" id="pv">${comp(a)}</p><button id="use" class="go">Masukkan ke jawapan</button><p id="lagi"><small>Isi semua kotak dahulu.</small></p>
+<h3>Langkah ${2+n}: Lihat ayat kamu</h3><p class="pv" id="pv">${comp(a)}</p><p class="kunci"><u class="id">Biru</u> ialah idea. <u class="al">Ungu</u> ialah alasan.</p><button id="use" class="go">Masukkan ke jawapan</button><p id="lagi"><small>Isi semua kotak dahulu.</small></p>
 <h3><label for="fin">Langkah ${3+n}: Baiki dan semak</label></h3><textarea id="fin" data-f="fin" rows="5" spellcheck="false" placeholder="Jawapan akhir kamu">${esc(f.fin||'')}</textarea><p id="pc"></p><button id="cek" class="go">Semak ayat</button><div id="out"></div><details><summary>Contoh jawapan</summary><p>${model}</p></details>`}
 function semakAyat(a){const t=(a.f.fin||'').trim(),n=words(t).length,r=t?check([{n:''}],[t]):[{q:'',m:'Tulis jawapan akhir dahulu.'}];
  if(t){if(n>LIM())r.push({q:'',m:`Jawapan ada ${n} patah perkataan. Hadnya ${LIM()} patah perkataan.`});
@@ -420,7 +420,7 @@ const hint=k=>`<details class="hint"><summary>Perlukan tip?</summary><p>${TRIK[k
 const HA=[['ganti','hubung','betul','jodoh','sifat','cari','sifat','bahan','jodoh','maksud'],['ganti','hubung','sendi','jodoh','sifat','cari','maksud','bahan','jodoh','maksud']],HB=['isi','salin','selain','adj','sama'];
 const panduan=()=>{const T=TIPS[tp];return`<div class="hd"><h2>Tips dan trik Bahagian ${tp}</h2><div class="tabs">${Object.keys(TIPS).map(k=>`<button id="t${k}" data-tip="${k}" ${k===tp?'aria-current="true"':''}>${k}</button>`).join('')}</div></div>
 <section class="sheet lk"><h3>Cara menjawab</h3><ol>${T.l.map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join('')}</ol><p>Cadangan masa: <b>${T.m} minit</b> daripada 75 minit.</p>
-${T.c?`<h3>Contoh susunan jawapan</h3><p class="pv">${T.c}</p><p><u class="id">Merah</u> ialah idea. <u class="al">Hijau</u> ialah alasan. Perkataan lain boleh dihafal.</p>`:''}
+${T.c?`<h3>Contoh susunan jawapan</h3><p class="pv">${T.c}</p><p><u class="id">Biru</u> ialah idea. <u class="al">Ungu</u> ialah alasan. Perkataan lain boleh dihafal.</p>`:''}
 ${T.b?`<h3>Bahagikan patah perkataan</h3>${T.b.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${v*2.200}%">${v}</i></div>`).join('')}<p>Jumlahnya 90 patah perkataan, iaitu antara 80 hingga 100.</p>`:''}</section>
 <h2 class="mt">Trik</h2><div class="tr">${T.k.map(k=>`<section><h3>${TRIK[k][0]}</h3><p>${TRIK[k][1]}</p>${contoh(TRIK[k])}</section>`).join('')}</div>
 <div class="nav"><button data-mode="home">Menu utama</button><button class="go" id="balik" data-balik="${tp}">${S.ans?.[tp+set[tp]]||(tp==='D'&&S.items.length)?'Kembali berlatih':'Mula berlatih'}</button></div>`};
